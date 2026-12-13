@@ -30,7 +30,14 @@ export function setCookie(
 ): void {
   if (typeof document === 'undefined') return
 
-  document.cookie = `${name}=${value}; path=/; max-age=${maxAge}`
+  // Secure can only be set over HTTPS -- browsers silently drop the whole
+  // cookie if it's sent over plain http (e.g. local dev), so it's added
+  // conditionally rather than always.
+  const secure =
+    typeof location !== 'undefined' && location.protocol === 'https:'
+      ? '; Secure'
+      : ''
+  document.cookie = `${name}=${value}; path=/; max-age=${maxAge}; SameSite=Strict${secure}`
 }
 
 /**

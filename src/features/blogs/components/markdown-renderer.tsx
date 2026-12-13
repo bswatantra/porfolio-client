@@ -15,6 +15,21 @@ interface MarkdownRendererProps {
   content: string
 }
 
+/**
+ * Blog content is written by an authenticated author, but it still ends up
+ * rendered to every visitor -- a link like [click](javascript:...) would
+ * run as that visitor, not the author. Only allow link/image schemes that
+ * can't execute script.
+ */
+function sanitizeUrl(url: string, allowData = false): string {
+  const trimmed = url.trim()
+  if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return trimmed
+  if (allowData && /^data:image\//i.test(trimmed)) return trimmed
+  // No scheme at all (relative/anchor link) is fine too.
+  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) return trimmed
+  return '#'
+}
+
 const CodeBlock = React.memo(function CodeBlock({
   language,
   code,
@@ -80,7 +95,7 @@ function parseInlineFormatting(text: string): React.ReactNode {
       elements.push(
         <img
           key={keyIndex++}
-          src={imgMatch[2]}
+          src={sanitizeUrl(imgMatch[2], true)}
           alt={imgMatch[1]}
           className='my-3 max-h-96 rounded-lg border border-border object-cover shadow-sm'
         />
@@ -96,7 +111,7 @@ function parseInlineFormatting(text: string): React.ReactNode {
       elements.push(
         <a
           key={keyIndex++}
-          href={linkMatch[2]}
+          href={sanitizeUrl(linkMatch[2])}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
           className='inline-flex items-center gap-0.5 text-primary underline underline-offset-4 hover:opacity-80'
