@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://porfolio-api-sepia.vercel.app/api/:path*"
+      "destination": "https://porfolio-api-ten.vercel.app/api/:path*"
     },
     {
       "source": "/(.*)",
