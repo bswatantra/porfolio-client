@@ -26,6 +26,12 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
     ],
+    build: {
+      // shortcut: the entry chunk is ~575 kB (180 kB gzip), almost all of it libraries every
+      // page needs (react-dom, router, query, axios, zod). Splitting it would not cut what a
+      // visitor downloads. The limit stays close so real growth still warns.
+      chunkSizeWarningLimit: 650,
+    },
     resolve: {
       alias: {
         '@': path.resolve(import.meta.dirname, './src'),
