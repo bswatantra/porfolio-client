@@ -8,17 +8,13 @@ import {
   YAxis,
 } from 'recharts'
 
-const data = [
-  { day: 'Oct 1', views: 48, clicks: 24 },
-  { day: 'Oct 5', views: 72, clicks: 38 },
-  { day: 'Oct 10', views: 64, clicks: 29 },
-  { day: 'Oct 15', views: 120, clicks: 61 },
-  { day: 'Oct 20', views: 98, clicks: 47 },
-  { day: 'Oct 25', views: 140, clicks: 75 },
-  { day: 'Oct 30', views: 165, clicks: 88 },
-]
+type ArticleViews = { title: string; views: number }
 
-export function PortfolioActivityChart() {
+export function PortfolioActivityChart({ data }: { data: ArticleViews[] }) {
+  if (data.length === 0) {
+    return <p className='text-sm text-muted-foreground'>No articles yet.</p>
+  }
+
   return (
     <ResponsiveContainer width='100%' height={280}>
       <BarChart
@@ -27,41 +23,37 @@ export function PortfolioActivityChart() {
       >
         <CartesianGrid strokeDasharray='3 3' className='stroke-muted' />
         <XAxis
-          dataKey='day'
+          dataKey='title'
           stroke='#888888'
           fontSize={12}
           tickLine={false}
           axisLine={false}
+          tickFormatter={(title: string) =>
+            title.length > 12 ? `${title.slice(0, 12)}…` : title
+          }
         />
         <YAxis
           stroke='#888888'
           fontSize={12}
           tickLine={false}
           axisLine={false}
+          allowDecimals={false}
         />
         <Tooltip
           contentStyle={{
-            background: 'hsl(var(--popover))',
-            border: '1px solid hsl(var(--border))',
+            background: 'var(--popover)',
+            border: '1px solid var(--border)',
             borderRadius: '8px',
             fontSize: '12px',
           }}
-          labelStyle={{ color: 'hsl(var(--foreground))' }}
-          cursor={{ fill: 'hsl(var(--muted))' }}
+          labelStyle={{ color: 'var(--foreground)' }}
+          cursor={{ fill: 'var(--muted)' }}
         />
         <Bar
           dataKey='views'
-          name='Profile Views'
-          fill='hsl(var(--primary))'
+          name='Views'
+          fill='var(--primary)'
           radius={[4, 4, 0, 0]}
-          opacity={0.85}
-        />
-        <Bar
-          dataKey='clicks'
-          name='Project Clicks'
-          fill='hsl(var(--muted-foreground))'
-          radius={[4, 4, 0, 0]}
-          opacity={0.5}
         />
       </BarChart>
     </ResponsiveContainer>

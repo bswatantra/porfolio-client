@@ -14,7 +14,7 @@ export type NavigateFn = (opts: {
   replace?: boolean
 }) => void
 
-export type ColumnFilterConfig =
+type ColumnFilterConfig =
   | {
       columnId: string
       searchKey: string

@@ -1,4 +1,4 @@
-export interface BlogAuthor {
+interface BlogAuthor {
   name: string
   role?: string
   avatarUrl?: string

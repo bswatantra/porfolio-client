@@ -1,13 +1,13 @@
 import {
   Briefcase,
   Code2,
+  Eye,
+  FileText,
   FolderKanban,
   GraduationCap,
+  Hand,
   LayoutDashboard,
-  MousePointerClick,
   Star,
-  Timer,
-  Users,
 } from 'lucide-react'
 import {
   Card,
@@ -24,6 +24,7 @@ import { ThemeSwitch } from '@/components/theme-switch'
 import { PortfolioActivityChart } from './components/portfolio-activity-chart'
 import { RecentProjects } from './components/recent-projects'
 import { SkillsBreakdown } from './components/skills-breakdown'
+import { useGetBlogsQuery } from '@/features/blogs/api/blogs-api'
 import { useGetProjectsQuery } from '@/features/projects/api/projects-api'
 import { useGetExperiencesQuery } from '@/features/experiences/api/experiences-api'
 import { useGetSkillsQuery } from '@/features/skills/api/skills-api'
@@ -34,6 +35,15 @@ export function Dashboard() {
   const { data: experiences = [] } = useGetExperiencesQuery()
   const { data: skills = [] } = useGetSkillsQuery()
   const { data: education = [] } = useGetEducationListQuery()
+  // 100 is the API's page limit.
+  const { data: blogs = [] } = useGetBlogsQuery({ limit: 100 })
+
+  const totalViews = blogs.reduce((sum, b) => sum + (b.views ?? 0), 0)
+  const totalClaps = blogs.reduce((sum, b) => sum + (b.claps ?? 0), 0)
+  const mostViewed = [...blogs]
+    .sort((a, b) => (b.views ?? 0) - (a.views ?? 0))
+    .slice(0, 7)
+    .map((b) => ({ title: b.title, views: b.views ?? 0 }))
 
   const activeExperiences = experiences.filter(
     (e) => e.status === 'active' || e.current
@@ -97,55 +107,31 @@ export function Dashboard() {
           />
         </div>
 
-        {/* Portfolio analytics */}
+        {/* Blog analytics */}
         <div className='mt-6 grid grid-cols-1 gap-4 lg:grid-cols-7'>
-          {/* Activity chart */}
           <Card className='col-span-1 lg:col-span-4'>
             <CardHeader>
-              <CardTitle>Portfolio Activity</CardTitle>
-              <CardDescription>
-                Profile views & project clicks over the last 30 days
-              </CardDescription>
+              <CardTitle>Most Viewed Articles</CardTitle>
+              <CardDescription>All-time views</CardDescription>
             </CardHeader>
             <CardContent className='ps-2'>
-              <PortfolioActivityChart />
+              <PortfolioActivityChart data={mostViewed} />
             </CardContent>
           </Card>
 
-          {/* Visitor stats */}
           <Card className='col-span-1 lg:col-span-3'>
             <CardHeader>
-              <CardTitle>Visitor Stats</CardTitle>
-              <CardDescription>Last 7 days</CardDescription>
+              <CardTitle>Blog Stats</CardTitle>
+              <CardDescription>All time</CardDescription>
             </CardHeader>
             <CardContent className='space-y-4'>
-              <VisitorStatRow
-                icon={Users}
-                label='Profile Views'
-                value='1,248'
-                delta='+12.4%'
-                positive
-              />
-              <VisitorStatRow
-                icon={MousePointerClick}
-                label='Project Clicks'
-                value='832'
-                delta='+5.8%'
-                positive
-              />
-              <VisitorStatRow
-                icon={Timer}
-                label='Avg. Time on Page'
-                value='3m 24s'
-                delta='+18s'
-                positive
-              />
-              <VisitorStatRow
+              <BlogStatRow icon={FileText} label='Articles' value={blogs.length} />
+              <BlogStatRow icon={Eye} label='Total Views' value={totalViews} />
+              <BlogStatRow icon={Hand} label='Total Claps' value={totalClaps} />
+              <BlogStatRow
                 icon={Star}
-                label='Featured Project Views'
-                value='416'
-                delta='+9.2%'
-                positive
+                label='Featured Articles'
+                value={blogs.filter((b) => b.featured).length}
               />
             </CardContent>
           </Card>
@@ -162,7 +148,7 @@ export function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <RecentProjects />
+              <RecentProjects projects={projects} />
             </CardContent>
           </Card>
 
@@ -173,7 +159,7 @@ export function Dashboard() {
               <CardDescription>By category</CardDescription>
             </CardHeader>
             <CardContent>
-              <SkillsBreakdown />
+              <SkillsBreakdown skills={skills} />
             </CardContent>
           </Card>
         </div>
@@ -213,35 +199,20 @@ function StatCard({
   )
 }
 
-type VisitorStatRowProps = {
+type BlogStatRowProps = {
   icon: React.ComponentType<{ className?: string }>
   label: string
-  value: string
-  delta: string
-  positive?: boolean
+  value: number
 }
 
-function VisitorStatRow({
-  icon: Icon,
-  label,
-  value,
-  delta,
-  positive = true,
-}: VisitorStatRowProps) {
+function BlogStatRow({ icon: Icon, label, value }: BlogStatRowProps) {
   return (
     <div className='flex items-center gap-4'>
       <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted'>
         <Icon className='h-4 w-4 text-muted-foreground' />
       </div>
-      <div className='min-w-0 flex-1'>
-        <p className='truncate text-sm font-medium'>{label}</p>
-        <p className='text-xs text-muted-foreground'>{value}</p>
-      </div>
-      <span
-        className={`text-xs font-medium ${positive ? 'text-emerald-500' : 'text-red-500'}`}
-      >
-        {delta}
-      </span>
+      <p className='min-w-0 flex-1 truncate text-sm font-medium'>{label}</p>
+      <span className='text-sm font-bold'>{value.toLocaleString()}</span>
     </div>
   )
 }

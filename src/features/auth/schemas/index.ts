@@ -48,4 +48,3 @@ export type UserAuthFormValues = z.infer<typeof userAuthFormSchema>
 export type SignUpFormValues = z.infer<typeof signUpFormSchema>
 export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordFormSchema>
 export type OtpFormValues = z.infer<typeof otpFormSchema>
-export type SignInSearch = z.infer<typeof signInSearchSchema>

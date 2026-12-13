@@ -13,7 +13,7 @@ import type {
 
 export type {
   NavigateFn,
-  SearchRecord,
+  
   UseTableUrlStateParams,
   UseTableUrlStateReturn,
 }

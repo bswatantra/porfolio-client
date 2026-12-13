@@ -1,5 +1,4 @@
 import type React from 'react'
-import type { Root, Content, Trigger } from '@radix-ui/react-popover'
 
 export type ConfirmDialogProps = {
   open: boolean
@@ -31,29 +30,7 @@ export type PasswordInputProps = Omit<
   ref?: React.Ref<HTMLInputElement>
 }
 
-export type SelectDropdownProps = {
-  onValueChange?: (value: string) => void
-  defaultValue: string | undefined
-  placeholder?: string
-  isPending?: boolean
-  items: { label: string; value: string }[] | undefined
-  disabled?: boolean
-  className?: string
-  isControlled?: boolean
-}
-
-export type LongTextProps = {
-  children: React.ReactNode
-  className?: string
-  contentClassName?: string
-}
-
 export type SignOutDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-}
-
-export type LearnMoreProps = React.ComponentProps<typeof Root> & {
-  contentProps?: React.ComponentProps<typeof Content>
-  triggerProps?: React.ComponentProps<typeof Trigger>
 }

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const userStatusSchema = z.enum(['active', 'inactive'])
+const userStatusSchema = z.enum(['active', 'inactive'])
 
 export const userSchema = z.object({
   id: z.string(),
@@ -12,12 +12,6 @@ export const userSchema = z.object({
   updated_at: z.string(),
 })
 
-export const userListResponseSchema = z.object({
-  total: z.number(),
-  page: z.number(),
-  page_size: z.number(),
-  items: z.array(userSchema),
-})
 export const createUserFormSchema = (isEdit: boolean = false) =>
   z.object({
     email: z
@@ -49,7 +43,6 @@ export const createUserFormSchema = (isEdit: boolean = false) =>
     status: z.string().min(1, 'Please choose a status.'),
   })
 
-export const userFormSchema = createUserFormSchema(false)
 
 export const userSearchSchema = z.object({
   page: z.number().optional().catch(1),
@@ -59,11 +52,14 @@ export const userSearchSchema = z.object({
 })
 
 export type User = z.infer<typeof userSchema>
-export type UserListResponse = z.infer<typeof userListResponseSchema>
-export type UserFormData = z.infer<typeof userFormSchema>
-export type UserFormValues = UserFormData
+export type UserListResponse = {
+  total: number
+  page: number
+  page_size: number
+  items: User[]
+}
+export type UserFormData = z.infer<ReturnType<typeof createUserFormSchema>>
 export type UserStatus = z.infer<typeof userStatusSchema>
-export type UserSearch = z.infer<typeof userSearchSchema>
 
 export interface UserCreatePayload {
   email: string

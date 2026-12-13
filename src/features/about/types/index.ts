@@ -14,7 +14,3 @@ export interface AboutContextType {
   setSelectedRows: React.Dispatch<React.SetStateAction<Row<About>[]>>
 }
 
-export interface AboutFormProps {
-  about?: About
-}
-

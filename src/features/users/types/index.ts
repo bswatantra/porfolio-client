@@ -2,13 +2,6 @@ import type React from 'react'
 import { type Row, type Table } from '@tanstack/react-table'
 import {
   type User,
-  type UserFormData,
-  type UserFormValues,
-  type UserListResponse,
-  type UserSearch,
-  type UserStatus,
-  type UserCreatePayload,
-  type UserUpdatePayload,
 } from '../schemas'
 
 export type UsersDialogType = 'create' | 'update' | 'delete'
@@ -49,13 +42,4 @@ export interface DataTableBulkActionsProps<TData> {
   table: Table<TData>
 }
 
-export type {
-  User,
-  UserFormData,
-  UserFormValues,
-  UserListResponse,
-  UserSearch,
-  UserStatus,
-  UserCreatePayload,
-  UserUpdatePayload,
-}
+

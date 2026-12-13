@@ -2,27 +2,27 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/lib/api-client'
 import { type Experience } from '../schemas'
 
-export type CreateExperiencePayload = Omit<Experience, 'id'>
+type CreateExperiencePayload = Omit<Experience, 'id'>
 export type UpdateExperiencePayload = Partial<CreateExperiencePayload>
 
-export async function fetchExperiences(): Promise<Experience[]> {
+async function fetchExperiences(): Promise<Experience[]> {
   const response = await apiClient.get<Experience[]>('/experiences')
   return response.data
 }
 
-export async function fetchExperienceById(id: string): Promise<Experience> {
+async function fetchExperienceById(id: string): Promise<Experience> {
   const response = await apiClient.get<Experience>(`/experiences/${id}`)
   return response.data
 }
 
-export async function createExperience(
+async function createExperience(
   payload: CreateExperiencePayload
 ): Promise<Experience> {
   const response = await apiClient.post<Experience>('/experiences', payload)
   return response.data
 }
 
-export async function updateExperience(
+async function updateExperience(
   id: string,
   payload: UpdateExperiencePayload
 ): Promise<Experience> {
@@ -30,14 +30,14 @@ export async function updateExperience(
   return response.data
 }
 
-export async function deleteExperience(id: string): Promise<{ message: string }> {
+async function deleteExperience(id: string): Promise<{ message: string }> {
   const response = await apiClient.delete<{ message: string }>(
     `/experiences/${id}`
   )
   return response.data
 }
 
-export async function bulkDeleteExperiences(
+async function bulkDeleteExperiences(
   ids: string[]
 ): Promise<{ deleted_count: number; message: string }> {
   const response = await apiClient.post<{

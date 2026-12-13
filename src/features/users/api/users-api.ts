@@ -7,7 +7,7 @@ import {
   type UserUpdatePayload,
 } from '../schemas'
 
-export async function fetchUsers(params?: {
+async function fetchUsers(params?: {
   page?: number
   page_size?: number
 }): Promise<UserListResponse> {
@@ -20,17 +20,12 @@ export async function fetchUsers(params?: {
   return response.data
 }
 
-export async function fetchUserById(id: string): Promise<User> {
-  const response = await apiClient.get<User>(`/users/${id}`)
-  return response.data
-}
-
-export async function createUser(payload: UserCreatePayload): Promise<User> {
+async function createUser(payload: UserCreatePayload): Promise<User> {
   const response = await apiClient.post<User>('/users', payload)
   return response.data
 }
 
-export async function updateUser(
+async function updateUser(
   id: string,
   payload: UserUpdatePayload
 ): Promise<User> {
@@ -38,12 +33,12 @@ export async function updateUser(
   return response.data
 }
 
-export async function deleteUser(id: string): Promise<{ message: string }> {
+async function deleteUser(id: string): Promise<{ message: string }> {
   const response = await apiClient.delete<{ message: string }>(`/users/${id}`)
   return response.data
 }
 
-export async function bulkDeleteUsers(
+async function bulkDeleteUsers(
   ids: string[]
 ): Promise<{ deleted_count: number; message: string }> {
   const response = await apiClient.post<{
@@ -57,14 +52,6 @@ export function useGetUsersQuery(params?: { page?: number; page_size?: number })
   return useQuery({
     queryKey: ['users', params],
     queryFn: () => fetchUsers(params),
-  })
-}
-
-export function useGetUserQuery(id: string | undefined) {
-  return useQuery({
-    queryKey: ['users', id],
-    queryFn: () => fetchUserById(id as string),
-    enabled: Boolean(id),
   })
 }
 

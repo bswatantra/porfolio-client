@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/lib/api-client'
 import type { Blog, BlogSection } from '../types'
 
-export interface CreateBlogPayload {
+interface CreateBlogPayload {
   title: string
   slug: string
   excerpt: string
@@ -31,22 +31,22 @@ export interface BlogFilterParams {
   limit?: number
 }
 
-export async function fetchBlogs(params?: BlogFilterParams): Promise<Blog[]> {
+async function fetchBlogs(params?: BlogFilterParams): Promise<Blog[]> {
   const response = await apiClient.get<Blog[]>('/blogs', { params })
   return response.data
 }
 
-export async function fetchBlogByIdOrSlug(idOrSlug: string): Promise<Blog> {
+async function fetchBlogByIdOrSlug(idOrSlug: string): Promise<Blog> {
   const response = await apiClient.get<Blog>(`/blogs/${idOrSlug}`)
   return response.data
 }
 
-export async function createBlog(payload: CreateBlogPayload): Promise<Blog> {
+async function createBlog(payload: CreateBlogPayload): Promise<Blog> {
   const response = await apiClient.post<Blog>('/blogs', payload)
   return response.data
 }
 
-export async function updateBlog(
+async function updateBlog(
   id: string,
   payload: UpdateBlogPayload
 ): Promise<Blog> {
@@ -54,29 +54,19 @@ export async function updateBlog(
   return response.data
 }
 
-export async function deleteBlog(id: string): Promise<{ message: string }> {
+async function deleteBlog(id: string): Promise<{ message: string }> {
   const response = await apiClient.delete<{ message: string }>(`/blogs/${id}`)
   return response.data
 }
 
-export async function bulkDeleteBlogs(
-  ids: string[]
-): Promise<{ deleted_count: number; message: string }> {
-  const response = await apiClient.post<{ deleted_count: number; message: string }>(
-    '/blogs/bulk-delete',
-    { ids }
-  )
-  return response.data
-}
-
-export async function clapBlog(idOrSlug: string): Promise<{ claps: number; message: string }> {
+async function clapBlog(idOrSlug: string): Promise<{ claps: number; message: string }> {
   const response = await apiClient.post<{ claps: number; message: string }>(
     `/blogs/${idOrSlug}/clap`
   )
   return response.data
 }
 
-export async function seedBlogs(): Promise<{ message: string }> {
+async function seedBlogs(): Promise<{ message: string }> {
   const response = await apiClient.post<{ message: string }>('/blogs/seed')
   return response.data
 }
@@ -145,16 +135,6 @@ export function useDeleteBlogMutation() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: deleteBlog,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['blogs'] })
-    },
-  })
-}
-
-export function useBulkDeleteBlogsMutation() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: bulkDeleteBlogs,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['blogs'] })
     },

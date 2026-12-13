@@ -2,27 +2,27 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/lib/api-client'
 import { type Project } from '../schemas'
 
-export type CreateProjectPayload = Omit<Project, 'id'>
+type CreateProjectPayload = Omit<Project, 'id'>
 export type UpdateProjectPayload = Partial<CreateProjectPayload>
 
-export async function fetchProjects(): Promise<Project[]> {
+async function fetchProjects(): Promise<Project[]> {
   const response = await apiClient.get<Project[]>('/projects')
   return response.data
 }
 
-export async function fetchProjectById(id: string): Promise<Project> {
+async function fetchProjectById(id: string): Promise<Project> {
   const response = await apiClient.get<Project>(`/projects/${id}`)
   return response.data
 }
 
-export async function createProject(
+async function createProject(
   payload: CreateProjectPayload
 ): Promise<Project> {
   const response = await apiClient.post<Project>('/projects', payload)
   return response.data
 }
 
-export async function updateProject(
+async function updateProject(
   id: string,
   payload: UpdateProjectPayload
 ): Promise<Project> {
@@ -30,12 +30,12 @@ export async function updateProject(
   return response.data
 }
 
-export async function deleteProject(id: string): Promise<{ message: string }> {
+async function deleteProject(id: string): Promise<{ message: string }> {
   const response = await apiClient.delete<{ message: string }>(`/projects/${id}`)
   return response.data
 }
 
-export async function bulkDeleteProjects(
+async function bulkDeleteProjects(
   ids: string[]
 ): Promise<{ deleted_count: number; message: string }> {
   const response = await apiClient.post<{

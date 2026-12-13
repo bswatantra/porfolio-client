@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowDown, Mail, MapPin, Shield, Sparkles } from 'lucide-react'
+import { ArrowDown, Mail, MapPin, Sparkles } from 'lucide-react'
 import { IconGithub } from '@/assets/brand-icons'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { Badge } from '@/components/ui/badge'
@@ -334,12 +334,6 @@ export function PortfolioNavbar({
             <Link to='/blogs'>Blogs</Link>
           </Button>
           <ThemeSwitch />
-          <Button asChild size='sm' variant='outline' className='hidden gap-1.5 sm:flex'>
-            <Link to='/sign-in'>
-              <Shield className='h-3.5 w-3.5' />
-              Admin
-            </Link>
-          </Button>
         </div>
       </div>
     </header>

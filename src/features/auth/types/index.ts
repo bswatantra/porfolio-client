@@ -1,11 +1,4 @@
 import type React from 'react'
-import {
-  type ForgotPasswordFormValues,
-  type OtpFormValues,
-  type SignInSearch,
-  type SignUpFormValues,
-  type UserAuthFormValues,
-} from '../schemas'
 
 export interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
   redirectTo?: string
@@ -21,10 +14,4 @@ export type AuthLayoutProps = {
   children: React.ReactNode
 }
 
-export type {
-  UserAuthFormValues,
-  SignUpFormValues,
-  ForgotPasswordFormValues,
-  OtpFormValues,
-  SignInSearch,
-}
+

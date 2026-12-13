@@ -2,13 +2,6 @@ import type React from 'react'
 import { type Row, type Table } from '@tanstack/react-table'
 import {
   type Project,
-  type ProjectCategory,
-  type ProjectFormData,
-  type ProjectFormValues,
-  type ProjectImportDialogValues,
-  type ProjectList,
-  type ProjectSearch,
-  type ProjectStatus,
 } from '../schemas'
 
 export type ProjectsDialogType = 'create' | 'update' | 'delete' | 'import'
@@ -57,13 +50,4 @@ export interface DataTableBulkActionsProps<TData> {
   table: Table<TData>
 }
 
-export type {
-  Project,
-  ProjectCategory,
-  ProjectStatus,
-  ProjectList,
-  ProjectFormData,
-  ProjectFormValues,
-  ProjectImportDialogValues,
-  ProjectSearch,
-}
+

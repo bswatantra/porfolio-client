@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const educationDegreeSchema = z.enum([
+const educationDegreeSchema = z.enum([
   'bachelor',
   'master',
   'doctorate',
@@ -11,7 +11,7 @@ export const educationDegreeSchema = z.enum([
   'other',
 ])
 
-export const educationStatusSchema = z.enum([
+const educationStatusSchema = z.enum([
   'completed',
   'in-progress',
   'deferred',
@@ -31,8 +31,6 @@ export const educationSchema = z.object({
   description: z.string(),
   status: educationStatusSchema,
 })
-
-export const educationListSchema = z.array(educationSchema)
 
 export const educationFormSchema = z.object({
   institution: z.string().min(1, 'Institution / School name is required.'),
@@ -73,10 +71,7 @@ export const educationSearchSchema = z.object({
 export type EducationDegree = z.infer<typeof educationDegreeSchema>
 export type EducationStatus = z.infer<typeof educationStatusSchema>
 export type Education = z.infer<typeof educationSchema>
-export type EducationList = z.infer<typeof educationListSchema>
 export type EducationFormData = z.infer<typeof educationFormSchema>
-export type EducationFormValues = EducationFormData
 export type EducationImportDialogValues = z.infer<
   typeof educationImportDialogSchema
 >
-export type EducationSearch = z.infer<typeof educationSearchSchema>

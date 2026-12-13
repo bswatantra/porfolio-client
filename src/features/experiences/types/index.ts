@@ -2,13 +2,6 @@ import type React from 'react'
 import { type Row, type Table } from '@tanstack/react-table'
 import {
   type Experience,
-  type ExperienceEmploymentType,
-  type ExperienceFormData,
-  type ExperienceFormValues,
-  type ExperienceImportDialogValues,
-  type ExperienceList,
-  type ExperienceSearch,
-  type ExperienceStatus,
 } from '../schemas'
 
 export type ExperiencesDialogType = 'create' | 'update' | 'delete' | 'import'
@@ -59,11 +52,11 @@ export interface DataTableBulkActionsProps<TData> {
 
 export type {
   Experience,
-  ExperienceEmploymentType,
-  ExperienceStatus,
-  ExperienceList,
-  ExperienceFormData,
-  ExperienceFormValues,
-  ExperienceImportDialogValues,
-  ExperienceSearch,
+  
+  
+  
+  
+  
+  
+  
 }

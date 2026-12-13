@@ -2,14 +2,6 @@ import type React from 'react'
 import { type Row, type Table } from '@tanstack/react-table'
 import {
   type Skill,
-  type SkillCategory,
-  type SkillFormData,
-  type SkillFormValues,
-  type SkillImportDialogValues,
-  type SkillList,
-  type SkillProficiency,
-  type SkillSearch,
-  type SkillStatus,
 } from '../schemas'
 
 export type SkillsDialogType = 'delete' | 'import'
@@ -58,14 +50,4 @@ export interface DataTableBulkActionsProps<TData> {
   table: Table<TData>
 }
 
-export type {
-  Skill,
-  SkillCategory,
-  SkillProficiency,
-  SkillStatus,
-  SkillList,
-  SkillFormData,
-  SkillFormValues,
-  SkillImportDialogValues,
-  SkillSearch,
-}
+

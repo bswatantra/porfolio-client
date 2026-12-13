@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const experienceEmploymentTypeSchema = z.enum([
+const experienceEmploymentTypeSchema = z.enum([
   'full-time',
   'part-time',
   'contract',
@@ -8,7 +8,7 @@ export const experienceEmploymentTypeSchema = z.enum([
   'internship',
 ])
 
-export const experienceStatusSchema = z.enum(['active', 'completed', 'draft'])
+const experienceStatusSchema = z.enum(['active', 'completed', 'draft'])
 
 export const experienceSchema = z.object({
   id: z.string(),
@@ -23,8 +23,6 @@ export const experienceSchema = z.object({
   skills: z.array(z.string()),
   status: experienceStatusSchema,
 })
-
-export const experienceListSchema = z.array(experienceSchema)
 
 export const experienceFormSchema = z.object({
   role: z.string().min(1, 'Role / Job title is required.'),
@@ -64,10 +62,7 @@ export type ExperienceEmploymentType = z.infer<
 >
 export type ExperienceStatus = z.infer<typeof experienceStatusSchema>
 export type Experience = z.infer<typeof experienceSchema>
-export type ExperienceList = z.infer<typeof experienceListSchema>
 export type ExperienceFormData = z.infer<typeof experienceFormSchema>
-export type ExperienceFormValues = ExperienceFormData
 export type ExperienceImportDialogValues = z.infer<
   typeof experienceImportDialogSchema
 >
-export type ExperienceSearch = z.infer<typeof experienceSearchSchema>

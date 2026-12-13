@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const blogSectionSchema = z.object({
+const blogSectionSchema = z.object({
   heading: z.string().min(1, 'Heading is required'),
   body: z.string().min(1, 'Section body is required'),
   codeLanguage: z.string(),
@@ -38,12 +38,3 @@ export const blogFormSchema = z.object({
 })
 
 export type BlogFormData = z.infer<typeof blogFormSchema>
-
-export const blogSearchSchema = z.object({
-  page: z.number().catch(1),
-  pageSize: z.number().catch(10),
-  search: z.string().optional(),
-  category: z.string().optional(),
-})
-
-export type BlogSearch = z.infer<typeof blogSearchSchema>

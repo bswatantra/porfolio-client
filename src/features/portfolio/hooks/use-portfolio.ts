@@ -8,17 +8,15 @@ import {
 } from '@/features/projects/api/projects-api'
 import {
   useGetSkillsQuery,
-  useGetSkillQuery,
 } from '@/features/skills/api/skills-api'
 import {
   useGetEducationListQuery,
-  useGetEducationQuery,
 } from '@/features/education/api/education-api'
 import { useGetActiveHeroQuery } from '@/features/hero/api/hero-api'
 import { useGetActiveAboutQuery } from '@/features/about/api/about-api'
 import type { PortfolioData, PortfolioOwner } from '../types'
 
-export const portfolioQueryKeys = {
+const portfolioQueryKeys = {
   all: ['portfolio'] as const,
   data: () => [...portfolioQueryKeys.all, 'data'] as const,
   owner: () => [...portfolioQueryKeys.all, 'owner'] as const,
@@ -159,38 +157,10 @@ export function usePortfolio() {
   }
 }
 
-export function usePortfolioOwner() {
-  return useGetActiveHeroQuery()
-}
-
-export function usePortfolioExperiences() {
-  return useGetExperiencesQuery()
-}
-
-export function usePortfolioProjects() {
-  return useGetProjectsQuery()
-}
-
-export function usePortfolioSkills() {
-  return useGetSkillsQuery()
-}
-
-export function usePortfolioEducation() {
-  return useGetEducationListQuery()
-}
-
 export function usePortfolioProject(id: string | undefined) {
   return useGetProjectQuery(id)
 }
 
 export function usePortfolioExperience(id: string | undefined) {
   return useGetExperienceQuery(id)
-}
-
-export function usePortfolioSkill(id: string | undefined) {
-  return useGetSkillQuery(id)
-}
-
-export function usePortfolioEducationItem(id: string | undefined) {
-  return useGetEducationQuery(id)
 }

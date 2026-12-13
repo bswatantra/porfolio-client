@@ -8,26 +8,15 @@ import {
 } from '@/components/ui/sidebar'
 // import { AppTitle } from './app-title'
 import { sidebarData } from './data/sidebar-data'
-import { useAuthStore } from '@/stores/auth-store'
+import { useCurrentUser } from '@/hooks/use-current-user'
 import { NavGroup } from './nav-group'
 import { NavUser } from './nav-user'
 import { TeamSwitcher } from './team-switcher'
 
 export function AppSidebar() {
   const { collapsible, variant } = useLayout()
-  const { auth } = useAuthStore()
-
-  const currentUser = auth.user
-    ? {
-        name:
-          auth.user.fullName ||
-          auth.user.username ||
-          auth.user.email.split('@')[0] ||
-          sidebarData.user.name,
-        email: auth.user.email,
-        avatar: sidebarData.user.avatar,
-      }
-    : sidebarData.user
+  const { name, email } = useCurrentUser()
+  const currentUser = { name, email, avatar: sidebarData.user.avatar }
 
   return (
     <Sidebar collapsible={collapsible} variant={variant}>

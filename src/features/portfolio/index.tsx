@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { AlertCircle, RefreshCw, Shield } from 'lucide-react'
+import { AlertCircle, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { EducationSection } from './components/education-section'
@@ -247,12 +247,6 @@ function Footer({ owner }: { owner: PortfolioOwner }) {
               LinkedIn
             </a>
           )}
-          <Button asChild size='sm' variant='ghost' className='h-7 gap-1.5 text-xs'>
-            <Link to='/sign-in'>
-              <Shield className='h-3 w-3' />
-              Admin
-            </Link>
-          </Button>
         </div>
       </div>
     </footer>

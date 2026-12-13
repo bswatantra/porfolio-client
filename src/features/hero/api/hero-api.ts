@@ -2,30 +2,30 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/lib/api-client'
 import { type Hero } from '../schemas'
 
-export type CreateHeroPayload = Omit<Hero, 'id'>
+type CreateHeroPayload = Omit<Hero, 'id'>
 export type UpdateHeroPayload = Partial<CreateHeroPayload>
 
-export async function fetchHeroes(): Promise<Hero[]> {
+async function fetchHeroes(): Promise<Hero[]> {
   const response = await apiClient.get<Hero[]>('/heroes')
   return response.data
 }
 
-export async function fetchActiveHero(): Promise<Hero | null> {
+async function fetchActiveHero(): Promise<Hero | null> {
   const response = await apiClient.get<Hero | null>('/heroes/active')
   return response.data
 }
 
-export async function fetchHeroById(id: string): Promise<Hero> {
+async function fetchHeroById(id: string): Promise<Hero> {
   const response = await apiClient.get<Hero>(`/heroes/${id}`)
   return response.data
 }
 
-export async function createHero(payload: CreateHeroPayload): Promise<Hero> {
+async function createHero(payload: CreateHeroPayload): Promise<Hero> {
   const response = await apiClient.post<Hero>('/heroes', payload)
   return response.data
 }
 
-export async function updateHero(
+async function updateHero(
   id: string,
   payload: UpdateHeroPayload
 ): Promise<Hero> {
@@ -33,12 +33,12 @@ export async function updateHero(
   return response.data
 }
 
-export async function deleteHero(id: string): Promise<{ message: string }> {
+async function deleteHero(id: string): Promise<{ message: string }> {
   const response = await apiClient.delete<{ message: string }>(`/heroes/${id}`)
   return response.data
 }
 
-export async function bulkDeleteHeroes(
+async function bulkDeleteHeroes(
   ids: string[]
 ): Promise<{ deleted_count: number; message: string }> {
   const response = await apiClient.post<{

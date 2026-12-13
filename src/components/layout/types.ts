@@ -1,19 +1,19 @@
 import type React from 'react'
 import { type LinkProps } from '@tanstack/react-router'
 
-export type User = {
+type User = {
   name: string
   email: string
   avatar: string
 }
 
-export type Team = {
+type Team = {
   name: string
   logo: React.ElementType
   plan: string
 }
 
-export type BaseNavItem = {
+type BaseNavItem = {
   title: string
   badge?: string
   icon?: React.ElementType
@@ -51,15 +51,6 @@ export type MainProps = React.HTMLAttributes<HTMLElement> & {
   fixed?: boolean
   fluid?: boolean
   ref?: React.Ref<HTMLElement>
-}
-
-export type TopNavProps = React.HTMLAttributes<HTMLElement> & {
-  links: {
-    title: string
-    href: string
-    isActive: boolean
-    disabled?: boolean
-  }[]
 }
 
 export type TeamSwitcherProps = {

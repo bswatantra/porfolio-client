@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { CommandMenu } from '@/components/command-menu'
 import type { SearchContextType, SearchProviderProps } from './types'
 
-export type { SearchContextType, SearchProviderProps }
+export type {  SearchProviderProps }
 
 const SearchContext = createContext<SearchContextType | null>(null)
 

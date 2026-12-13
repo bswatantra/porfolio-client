@@ -7,7 +7,7 @@ import type {
   LayoutProviderProps,
 } from './types'
 
-export type { Collapsible, Variant, LayoutContextType, LayoutProviderProps }
+export type { Collapsible, Variant,  LayoutProviderProps }
 
 // Cookie constants following the pattern from sidebar.tsx
 const LAYOUT_COLLAPSIBLE_COOKIE_NAME = 'layout_collapsible'

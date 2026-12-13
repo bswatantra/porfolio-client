@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const projectCategorySchema = z.enum([
+const projectCategorySchema = z.enum([
   'full-stack',
   'web-app',
   'mobile-app',
@@ -9,7 +9,7 @@ export const projectCategorySchema = z.enum([
   'ai-ml',
 ])
 
-export const projectStatusSchema = z.enum([
+const projectStatusSchema = z.enum([
   'active',
   'completed',
   'in-progress',
@@ -32,8 +32,6 @@ export const projectSchema = z.object({
   technologies: z.array(z.string()),
   description: z.string(),
 })
-
-export const projectListSchema = z.array(projectSchema)
 
 export const projectFormSchema = z.object({
   title: z.string().min(1, 'Project title is required.'),
@@ -78,10 +76,7 @@ export const projectSearchSchema = z.object({
 export type ProjectCategory = z.infer<typeof projectCategorySchema>
 export type ProjectStatus = z.infer<typeof projectStatusSchema>
 export type Project = z.infer<typeof projectSchema>
-export type ProjectList = z.infer<typeof projectListSchema>
 export type ProjectFormData = z.infer<typeof projectFormSchema>
-export type ProjectFormValues = ProjectFormData
 export type ProjectImportDialogValues = z.infer<
   typeof projectImportDialogSchema
 >
-export type ProjectSearch = z.infer<typeof projectSearchSchema>

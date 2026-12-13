@@ -2,27 +2,27 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/lib/api-client'
 import { type Education } from '../schemas'
 
-export type CreateEducationPayload = Omit<Education, 'id'>
+type CreateEducationPayload = Omit<Education, 'id'>
 export type UpdateEducationPayload = Partial<CreateEducationPayload>
 
-export async function fetchEducationList(): Promise<Education[]> {
+async function fetchEducationList(): Promise<Education[]> {
   const response = await apiClient.get<Education[]>('/education')
   return response.data
 }
 
-export async function fetchEducationById(id: string): Promise<Education> {
+async function fetchEducationById(id: string): Promise<Education> {
   const response = await apiClient.get<Education>(`/education/${id}`)
   return response.data
 }
 
-export async function createEducation(
+async function createEducation(
   payload: CreateEducationPayload
 ): Promise<Education> {
   const response = await apiClient.post<Education>('/education', payload)
   return response.data
 }
 
-export async function updateEducation(
+async function updateEducation(
   id: string,
   payload: UpdateEducationPayload
 ): Promise<Education> {
@@ -30,12 +30,12 @@ export async function updateEducation(
   return response.data
 }
 
-export async function deleteEducation(id: string): Promise<{ message: string }> {
+async function deleteEducation(id: string): Promise<{ message: string }> {
   const response = await apiClient.delete<{ message: string }>(`/education/${id}`)
   return response.data
 }
 
-export async function bulkDeleteEducation(
+async function bulkDeleteEducation(
   ids: string[]
 ): Promise<{ deleted_count: number; message: string }> {
   const response = await apiClient.post<{

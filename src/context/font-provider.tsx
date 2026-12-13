@@ -1,9 +1,9 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useEffect, useState } from 'react'
 import { fonts } from '@/config/fonts'
 import { getCookie, setCookie, removeCookie } from '@/lib/cookies'
 import type { Font, FontContextType, FontProviderProps } from './types'
 
-export type { Font, FontContextType, FontProviderProps }
+export type { Font,  FontProviderProps }
 
 const FONT_COOKIE_NAME = 'font'
 const FONT_COOKIE_MAX_AGE = 60 * 60 * 24 * 365 // 1 year
@@ -41,13 +41,4 @@ export function FontProvider({ children }: FontProviderProps) {
   return (
     <FontContext value={{ font, setFont, resetFont }}>{children}</FontContext>
   )
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export const useFont = () => {
-  const context = useContext(FontContext)
-  if (!context) {
-    throw new Error('useFont must be used within a FontProvider')
-  }
-  return context
 }

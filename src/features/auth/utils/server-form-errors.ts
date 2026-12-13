@@ -1,13 +1,13 @@
 import { AxiosError } from 'axios'
 import type { FieldValues, Path, UseFormSetError } from 'react-hook-form'
 
-export interface PydanticErrorItem {
+interface PydanticErrorItem {
   loc?: (string | number)[]
   msg?: string
   type?: string
 }
 
-export interface ServerErrorResponse {
+interface ServerErrorResponse {
   detail?:
     | string
     | PydanticErrorItem[]

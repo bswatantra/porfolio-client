@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useEffect, useState } from 'react'
 import { DirectionProvider as RdxDirProvider } from '@radix-ui/react-direction'
 import { getCookie, setCookie, removeCookie } from '@/lib/cookies'
 import type {
@@ -7,7 +7,7 @@ import type {
   DirectionProviderProps,
 } from './types'
 
-export type { Direction, DirectionContextType, DirectionProviderProps }
+export type { Direction,  DirectionProviderProps }
 
 const DEFAULT_DIRECTION = 'ltr'
 const DIRECTION_COOKIE_NAME = 'dir'
@@ -47,13 +47,4 @@ export function DirectionProvider({ children }: DirectionProviderProps) {
       <RdxDirProvider dir={dir}>{children}</RdxDirProvider>
     </DirectionContext>
   )
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useDirection() {
-  const context = useContext(DirectionContext)
-  if (!context) {
-    throw new Error('useDirection must be used within a DirectionProvider')
-  }
-  return context
 }

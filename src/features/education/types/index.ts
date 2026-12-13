@@ -2,13 +2,6 @@ import type React from 'react'
 import { type Row, type Table } from '@tanstack/react-table'
 import {
   type Education,
-  type EducationDegree,
-  type EducationFormData,
-  type EducationFormValues,
-  type EducationImportDialogValues,
-  type EducationList,
-  type EducationSearch,
-  type EducationStatus,
 } from '../schemas'
 
 export type EducationDialogType = 'delete' | 'import'
@@ -57,13 +50,4 @@ export interface DataTableBulkActionsProps<TData> {
   table: Table<TData>
 }
 
-export type {
-  Education,
-  EducationDegree,
-  EducationStatus,
-  EducationList,
-  EducationFormData,
-  EducationFormValues,
-  EducationImportDialogValues,
-  EducationSearch,
-}
+

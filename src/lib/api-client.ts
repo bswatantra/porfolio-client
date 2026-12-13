@@ -39,7 +39,7 @@ function getBaseUrl(): string {
   return '/api/v1'
 }
 
-export const BASE_URL: string = getBaseUrl()
+const BASE_URL: string = getBaseUrl()
 
 export const apiClient: AxiosInstance = axios.create({
   baseURL: BASE_URL,

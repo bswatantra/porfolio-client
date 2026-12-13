@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const skillCategorySchema = z.enum([
+const skillCategorySchema = z.enum([
   'frontend',
   'backend',
   'database',
@@ -11,14 +11,14 @@ export const skillCategorySchema = z.enum([
   'languages',
 ])
 
-export const skillProficiencySchema = z.enum([
+const skillProficiencySchema = z.enum([
   'expert',
   'advanced',
   'intermediate',
   'beginner',
 ])
 
-export const skillStatusSchema = z.enum(['active', 'learning', 'archived'])
+const skillStatusSchema = z.enum(['active', 'learning', 'archived'])
 
 export const skillSchema = z.object({
   id: z.string(),
@@ -30,8 +30,6 @@ export const skillSchema = z.object({
   status: skillStatusSchema,
   description: z.string(),
 })
-
-export const skillListSchema = z.array(skillSchema)
 
 export const skillFormSchema = z.object({
   name: z.string().min(1, 'Skill name is required.'),
@@ -70,8 +68,5 @@ export type SkillCategory = z.infer<typeof skillCategorySchema>
 export type SkillProficiency = z.infer<typeof skillProficiencySchema>
 export type SkillStatus = z.infer<typeof skillStatusSchema>
 export type Skill = z.infer<typeof skillSchema>
-export type SkillList = z.infer<typeof skillListSchema>
 export type SkillFormData = z.infer<typeof skillFormSchema>
-export type SkillFormValues = SkillFormData
 export type SkillImportDialogValues = z.infer<typeof skillImportDialogSchema>
-export type SkillSearch = z.infer<typeof skillSearchSchema>

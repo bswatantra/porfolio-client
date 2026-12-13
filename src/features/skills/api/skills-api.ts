@@ -2,25 +2,25 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/lib/api-client'
 import { type Skill } from '../schemas'
 
-export type CreateSkillPayload = Omit<Skill, 'id'>
+type CreateSkillPayload = Omit<Skill, 'id'>
 export type UpdateSkillPayload = Partial<CreateSkillPayload>
 
-export async function fetchSkills(): Promise<Skill[]> {
+async function fetchSkills(): Promise<Skill[]> {
   const response = await apiClient.get<Skill[]>('/skills')
   return response.data
 }
 
-export async function fetchSkillById(id: string): Promise<Skill> {
+async function fetchSkillById(id: string): Promise<Skill> {
   const response = await apiClient.get<Skill>(`/skills/${id}`)
   return response.data
 }
 
-export async function createSkill(payload: CreateSkillPayload): Promise<Skill> {
+async function createSkill(payload: CreateSkillPayload): Promise<Skill> {
   const response = await apiClient.post<Skill>('/skills', payload)
   return response.data
 }
 
-export async function updateSkill(
+async function updateSkill(
   id: string,
   payload: UpdateSkillPayload
 ): Promise<Skill> {
@@ -28,12 +28,12 @@ export async function updateSkill(
   return response.data
 }
 
-export async function deleteSkill(id: string): Promise<{ message: string }> {
+async function deleteSkill(id: string): Promise<{ message: string }> {
   const response = await apiClient.delete<{ message: string }>(`/skills/${id}`)
   return response.data
 }
 
-export async function bulkDeleteSkills(
+async function bulkDeleteSkills(
   ids: string[]
 ): Promise<{ deleted_count: number; message: string }> {
   const response = await apiClient.post<{

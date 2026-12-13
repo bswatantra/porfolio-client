@@ -5,7 +5,7 @@ import type { Skill } from '@/features/skills/schemas'
 import type { Hero } from '@/features/hero/schemas'
 import type { About } from '@/features/about/schemas'
 
-export interface PortfolioStat {
+interface PortfolioStat {
   label: string
   value: string
 }
@@ -36,14 +36,5 @@ export interface PortfolioData {
   projects: Project[]
   skills: Skill[]
   education: Education[]
-}
-
-export interface SEOConfig {
-  title?: string
-  description?: string
-  keywords?: string[]
-  author?: string
-  image?: string
-  url?: string
 }
 
