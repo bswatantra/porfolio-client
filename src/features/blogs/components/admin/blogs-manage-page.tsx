@@ -51,6 +51,7 @@ import type { Blog } from '../../types'
 import { BlogRowActions } from './blog-columns'
 import { BlogDeleteDialog } from './blog-delete-dialog'
 import { BlogPreviewDialog } from './blog-preview-dialog'
+import { cdnImage } from '../../utils/cdn-image'
 
 export function BlogsManagePage() {
   const { data: blogs = [], isLoading } = useGetBlogsQuery({
@@ -295,7 +296,7 @@ export function BlogsManagePage() {
                     <TableCell>
                       <div className='relative h-12 w-16 overflow-hidden rounded-md border border-border bg-muted'>
                         <img
-                          src={blog.coverImage}
+                          src={cdnImage(blog.coverImage, 200)}
                           alt={blog.title}
                           className='h-full w-full object-cover transition-transform group-hover:scale-105'
                           loading='lazy'

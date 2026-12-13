@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import type { Blog } from '../types'
+import { cdnImage } from '../utils/cdn-image'
 
 const categoryColors: Record<string, string> = {
   'Artificial Intelligence': 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
@@ -38,7 +39,7 @@ export function BlogCard({ blog, featuredHero = false }: BlogCardProps) {
           {/* Image */}
           <div className='relative min-h-[260px] overflow-hidden sm:min-h-[320px] lg:col-span-6'>
             <img
-              src={blog.coverImage}
+              src={cdnImage(blog.coverImage, 1200)}
               alt={blog.title}
               className='h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
               loading='lazy'
@@ -139,7 +140,7 @@ export function BlogCard({ blog, featuredHero = false }: BlogCardProps) {
       {/* Cover Image */}
       <div className='relative aspect-[16/9] w-full overflow-hidden bg-muted'>
         <img
-          src={blog.coverImage}
+          src={cdnImage(blog.coverImage, 800)}
           alt={blog.title}
           className='h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105'
           loading='lazy'

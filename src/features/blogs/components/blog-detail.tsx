@@ -20,6 +20,7 @@ import { sectionsToMarkdown } from '../utils/markdown-converter'
 import { useGetBlogsQuery } from '../api/blogs-api'
 import { SocialShare } from './social-share'
 import type { Blog } from '../types'
+import { cdnImage } from '../utils/cdn-image'
 
 const categoryColors: Record<string, string> = {
   'Artificial Intelligence':
@@ -199,7 +200,8 @@ export const BlogDetail = React.memo(function BlogDetail({
         {/* Cover Image */}
         <div className='relative my-8 overflow-hidden rounded-2xl border border-border/60 shadow-lg'>
           <img
-            src={blog.coverImage}
+            src={cdnImage(blog.coverImage, 1600)}
+            fetchPriority='high'
             alt={blog.title}
             className='h-[300px] sm:h-[420px] w-full object-cover'
           />
